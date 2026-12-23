@@ -1,4 +1,4 @@
-FROM docker.io/nixos/nix:2.34.8
+FROM docker.io/nixos/nix:2.35.6
 
 # /etc/nix/nix.conf is a link into /nix/store, which the Nix store volume hides. Replace it with a file so that these settings stay in the image.
 # auto-allocate-uids, cgroups, and uid-range are for NixOS tests that start systemd-nspawn containers (checks/containers.nix).
