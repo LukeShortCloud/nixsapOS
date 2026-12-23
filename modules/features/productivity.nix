@@ -35,7 +35,7 @@ in
         # Media and office.
         calibre
         gimp
-        libreoffice-qt6-fresh
+        libreoffice-qt
         mpv
         snapshot
         vlc
@@ -52,7 +52,6 @@ in
         filezilla
         peazip
         qbittorrent
-        tmate
       ];
 
       # Virtual CD and DVD drives. Users must be in the "cdrom" group.
