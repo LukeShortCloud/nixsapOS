@@ -1,6 +1,8 @@
 # Contributing to nixsapOS
 
 * [Contributing to nixsapOS](#contributing-to-nixsapos)
+   * [Requirements](#requirements)
+   * [Architecture](#architecture)
    * [Building the Image](#building-the-image)
       * [Task](#task)
       * [Podman](#podman)
@@ -13,6 +15,66 @@
    * [Testing the Image](#testing-the-image)
    * [GitHub Actions](#github-actions)
       * [Testing Workflows Locally](#testing-workflows-locally)
+
+## Requirements
+
+- **Target NixOS version:** NixOS 26.11 or newer. The image module requires systemd in the initrd (mandatory in 26.11
+  after scripted initrd was removed).
+- **Build host:** Linux with Podman (recommended, rootful) or Docker. Install [Task](https://taskfile.dev/) (`go-task`)
+  to use the shortcuts in `Taskfile.yml`.
+- **Secure image builds:** Load the `dm_crypt` kernel module on the host (`sudo modprobe dm_crypt`). The builder
+  container shares the host kernel and does not autoload modules.
+
+## Architecture
+
+### Partition Table
+
+The GPT layout is defined in `modules/image/default.nix` and `modules/image/drive.nix`, shared between build time
+(`systemd-repart`) and first boot:
+
+| Partition | Label | File System | Size | When Created |
+| --- | --- | --- | --- | --- |
+| `10-esp` | `NXS-EFI` | FAT32 | 512 MiB | Build time |
+| `20-root` | `nixsapos-root` | Btrfs | Grown on first boot | Build time |
+| `30-drive` | `nos-drive` | exFAT | 16 GiB | First boot only |
+
+- `10-esp` uses 512-byte FAT sectors for older UEFI compatibility and mounts at `/boot` with `umask=0077`.
+- `20-root` mounts with `compress-force=zstd:2`, `noatime`, and `commit=300`, and includes a `/home` subvolume for
+  optional Snapper snapshots. On the secure image it is wrapped in LUKS2 (`luks-nixsapos-root`).
+- `30-drive` uses Microsoft Basic Data type and `Priority = 1`, so `systemd-repart` skips it if the drive is too small.
+
+### ESP Sizing and the 5-Revision Policy
+
+`nixsapos.generations.limit` defaults to `5` (`modules/image/boot.nix`). Both
+`boot.loader.systemd-boot.configurationLimit` and `programs.nh.clean.extraArgs` (`--keep 5`) use this value so old
+kernels and initrds are pruned before filling the 512 MiB ESP. Snapper snapshots of `/home` (when enabled) use the same
+monthly limit of 5.
+
+### What Happens at Build Time vs. First Boot
+
+- **Build time (`scripts/nixsapos-build.sh`):**
+  1. Creates the GPT image with `systemd-repart` using all-zero partition UUIDs.
+  2. Copies `templates/host/` to `/etc/nixos` (setting `nixsapos.image.encryption.enable`) and locks it offline to the
+     bundled nixsapOS source for offline rebuilds.
+  3. Runs `nixos-install` to populate and register the Nix store and install `systemd-boot` with
+     `boot.loader.efi.canTouchEfiVariables = false` (`bootctl --no-variables`).
+  4. Deletes `/boot/loader/random-seed` so flashed drives do not share a seed.
+  5. On the secure image, marks the LUKS2 header as having an empty password (`nixsapos-empty-password`).
+  6. Creates the smallest Btrfs file system (`mkfs.btrfs --shrink`) with a `/home` subvolume and shrinks the image and
+     partition table with `sfdisk`.
+- **First boot (`modules/image/first-boot.nix`, `drive.nix`, `encryption.nix`):**
+  1. On the secure image, grows root before unlocking, prompts for a new drive password, and re-encrypts the used area
+     with a unique volume key.
+  2. `systemd-repart` generates unique partition UUIDs, grows root to fill the drive, and adds `30-drive` if space
+     allows.
+  3. `fileSystems."/".autoResize` grows Btrfs, `systemd-boot-random-seed.service` creates a new seed, and
+     `nixsapos-drive-format.service` formats `nos-drive` with `mkfs.exfat`.
+
+### Graphics Policy
+
+`nixsapos.graphicsFoss` (`modules/features/graphics-foss.nix`) enforces free and open source graphics drivers only
+through Mesa (AMD `radeonsi`/`RADV`, Intel `iris`/`ANV`, and NVIDIA `nouveau`/`NVK`). An assertion fails evaluation if
+`config.hardware.nvidia.enabled` is true.
 
 ## Building the Image
 
@@ -89,6 +151,9 @@ Every later boot asks for the drive password. Other differences from the minimal
 - KWallet is on, and the clipboard keeps one item, in RAM only.
 
 The secure-image-only settings are in `modules/image/secure.nix`, apart from the logs and mitigations in `modules/image/boot.nix`.
+
+If the build fails with `crypt: unknown target type` in `dmesg`, load `dm_crypt` on the host with
+`sudo modprobe dm_crypt`.
 
 ### Build Cache
 
