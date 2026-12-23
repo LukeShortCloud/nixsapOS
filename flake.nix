@@ -2,7 +2,7 @@
   description = "nixsapOS: a portable NixOS distribution that runs from a USB drive";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Declarative Flatpaks (services.flatpak.packages). Pinned to a release.
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
     # Steam Deck packages that are not in nixpkgs, such as dmemcg-booster. Only its packages are used; its modules are all off by default.
