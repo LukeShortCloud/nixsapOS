@@ -31,6 +31,19 @@ let
       };
     in
     pkgs.writeText "check-${name}" (builtins.unsafeDiscardStringContext system.config.system.build.toplevel.drvPath);
+
+  # The nixsapOS profile with the image module, for the minimal (false) or the secure (true) image. Nothing is built.
+  imageSystem = secure: nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    modules = [
+      self.nixosModules.default
+      self.nixosModules.image
+      {
+        nixsapos.image.encryption.enable = secure;
+        system.stateVersion = "26.05";
+      }
+    ];
+  };
 in
 {
   # Each level of applications.
@@ -86,21 +99,20 @@ in
   # A configuration.nix without an administrator fails the build, for example one from before users moved into it.
   image-no-administrator =
     let
-      system = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          self.nixosModules.default
-          self.nixosModules.image
-          {
-            nixsapos.image.encryption.enable = false;
-            system.stateVersion = "26.05";
-          }
-        ];
-      };
+      system = imageSystem false;
       failed = builtins.filter (assertion: !assertion.assertion) system.config.assertions;
     in
     assert nixpkgs.lib.any (assertion: nixpkgs.lib.hasPrefix "No normal user is an administrator" assertion.message) failed;
     pkgs.writeText "check-image-no-administrator" "";
+
+  # Only the minimal image skips the password at the login screen.
+  image-passwordless-login =
+    let
+      passwordless = secure: (imageSystem secure).config.security.pam.services.plasmalogin.rules.auth ? nopasswdlogin;
+    in
+    assert passwordless false;
+    assert !(passwordless true);
+    pkgs.writeText "check-image-passwordless-login" "";
 }
 # NixOS tests that start the system in a container and check it.
 // (

@@ -121,6 +121,7 @@ if [[ "${secure}" == "true" ]]; then
     check "the firewall is running" systemctl is-active --quiet firewalld.service
     check "AppArmor is running" systemctl is-active --quiet apparmor.service
     check "sudo asks for a password" test -z "$(grep -E "^%wheel.*NOPASSWD" /etc/sudoers)"
+    check "the login screen asks for a password" test -z "$(grep nopasswdlogin /etc/pam.d/plasmalogin)"
     check "KWallet is on" test ! -e /etc/xdg/kwalletrc
 else
     echo "Testing the minimal image..."
@@ -129,6 +130,7 @@ else
     check "the journal is not on the drive" test ! -e /var/log/journal
     check_equal "there is no firewall" "$(systemctl is-active firewalld.service firewall.service | xargs)" "inactive inactive"
     check "sudo needs no password" grep -qE "^%wheel.*NOPASSWD" /etc/sudoers
+    check "the login screen needs no password" grep -q nopasswdlogin /etc/pam.d/plasmalogin
     check "KWallet is off" grep -qx "Enabled=false" /etc/xdg/kwalletrc
 fi
 

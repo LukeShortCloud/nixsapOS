@@ -12,6 +12,9 @@ in
     (lib.mkIf secure {
       # "sudo" asks for the user's password.
       security.sudo.wheelNeedsPassword = true;
+      # The login screen and the lock screen ask for the user's password.
+      # Higher priority than the default in modules/default.nix. /etc/nixos/configuration.nix can still turn it back on.
+      nixsapos.plasma.passwordlessLogin = lib.mkOverride 900 false;
 
       # Enable firewalld including the KDE Plasma "Firewall" application.
       services.firewalld.enable = true;

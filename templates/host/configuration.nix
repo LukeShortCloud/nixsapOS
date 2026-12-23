@@ -12,7 +12,7 @@
     extraGroups = [
       # Change network settings.
       "networkmanager"
-      # Log in without a password.
+      # Log in without a password (only on the minimal image).
       "nopasswdlogin"
       # Enable "sudo".
       "wheel"
