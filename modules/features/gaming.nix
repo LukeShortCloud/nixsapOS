@@ -165,6 +165,7 @@ in
       # Only allow the proprietary packages that this module adds. Lists from other modules are merged.
       nixpkgs.config.allowUnfreePackages = [
         "discord"
+        "discord-unwrapped"
         # RetroArch cores in retroarch-full.
         "libretro-fbalpha2012"
         "libretro-fbneo"
