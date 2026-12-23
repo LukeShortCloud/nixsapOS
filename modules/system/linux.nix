@@ -22,7 +22,7 @@
     "vm.watermark_scale_factor" = 125;
   };
   # Increase the open files limit for user processes.
-  systemd.user.extraConfig = "DefaultLimitNOFILE=524288";
+  systemd.user.settings.Manager.DefaultLimitNOFILE = 524288;
   zramSwap = {
     algorithm = "lz4";
     enable = true;

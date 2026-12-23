@@ -37,7 +37,7 @@ in
     boot.tmp.useTmpfs = true;
     # Keep logs in RAM for fewer writes to the drive. They are lost on reboot.
     # The secure image keeps them on the drive.
-    services.journald.storage = lib.mkIf (!config.nixsapos.image.encryption.enable) "volatile";
+    services.journald.settings.Journal.Storage = lib.mkIf (!config.nixsapos.image.encryption.enable) "volatile";
     fileSystems."/var/log" = lib.mkIf (!config.nixsapos.image.encryption.enable) {
       device = "tmpfs";
       fsType = "tmpfs";
@@ -63,8 +63,6 @@ in
     boot.loader.systemd-boot.enable = true;
     # Make systemd-boot more portable.
     boot.loader.efi.canTouchEfiVariables = false;
-    # The first-boot growth and the encryption run in the systemd initrd.
-    boot.initrd.systemd.enable = true;
 
     # Load storage and input drivers in the initrd for any PC and include all redistributable firmware.
     hardware.enableAllHardware = true;
