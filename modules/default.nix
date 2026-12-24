@@ -1,5 +1,5 @@
 # The nixsapOS profile: distro-specific settings. Exported as `nixosModules.default`.
-{ lib, pkgs, ... }:
+{ config, lib, ... }:
 
 {
   imports = [
@@ -24,7 +24,7 @@
   nixsapos.graphicsFoss.enable = lib.mkDefault true;
   nixsapos.plasma = {
     enable = lib.mkDefault true;
-    passwordlessLogin = lib.mkDefault true;
+    passwordlessLogin = lib.mkDefault (!(config.nixsapos.image.encryption.enable or false));
   };
   nixsapos.portableHardware.enable = lib.mkDefault true;
   nixsapos.productivity = {
