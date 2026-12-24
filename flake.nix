@@ -58,6 +58,7 @@
     };
 
     # Build the flashable raw disk image in $NIXSAPOS_OUTPUT_DIR as root, in a privileged container: `nix run .#nixsapos-build`.
+    packages.x86_64-linux.fatx = nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/fatx.nix { };
     packages.x86_64-linux.nixsapos-build = self.nixosConfigurations.nixsapos.config.system.build.nixsaposBuild;
     # The secure image in $NIXSAPOS_OUTPUT_DIR/nixsapos-secure.img: `nix run .#nixsapos-build-secure`.
     packages.x86_64-linux.nixsapos-build-secure = self.nixosConfigurations.nixsapos-secure.config.system.build.nixsaposBuild;
