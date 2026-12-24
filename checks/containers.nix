@@ -163,6 +163,16 @@ in
     '';
   };
 
+  container-homebrew = containerTest "container-homebrew" {
+    modules = [ self.nixosModules.homebrew { nixsapos.homebrew.enable = true; } ];
+    testScript = ''
+      with subtest("the brew wrapper and prefix directory"):
+          commands_exist("brew")
+          machine.succeed("test -d /home/linuxbrew/.linuxbrew")
+          machine.succeed("test \"$(stat -c %U /home/linuxbrew/.linuxbrew)\" = nixsap")
+    '';
+  };
+
   container-plasma = containerTest "container-plasma" {
     modules = [ self.nixosModules.plasma { nixsapos.plasma = { enable = true; passwordlessLogin = true; }; } ];
     testScript = ''

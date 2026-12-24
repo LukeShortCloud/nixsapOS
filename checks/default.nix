@@ -74,6 +74,10 @@ in
     self.nixosModules.graphics-foss
     { nixsapos.graphicsFoss.enable = true; }
   ];
+  homebrew = checkModules "homebrew" [
+    self.nixosModules.homebrew
+    { nixsapos.homebrew.enable = true; }
+  ];
   plasma = checkModules "plasma" [
     self.nixosModules.plasma
     { nixsapos.plasma.enable = true; }
