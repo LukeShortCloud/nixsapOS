@@ -1,8 +1,14 @@
 # Contributing to nixsapOS
 
+**TABLE OF CONTENTS**
+
 * [Contributing to nixsapOS](#contributing-to-nixsapos)
    * [Requirements](#requirements)
    * [Architecture](#architecture)
+      * [Partition Table](#partition-table)
+      * [ESP Sizing and the 5-Revision Policy](#esp-sizing-and-the-5-revision-policy)
+      * [What Happens at Build Time vs. First Boot](#what-happens-at-build-time-vs-first-boot)
+      * [Graphics Policy](#graphics-policy)
    * [Building the Image](#building-the-image)
       * [Task](#task)
       * [Podman](#podman)
@@ -13,6 +19,7 @@
       * [Why Not `nix build`](#why-not-nix-build)
    * [Configuration Files](#configuration-files)
    * [Testing the Image](#testing-the-image)
+      * [NixOS Tests](#nixos-tests)
    * [GitHub Actions](#github-actions)
       * [Testing Workflows Locally](#testing-workflows-locally)
 

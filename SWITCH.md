@@ -4,6 +4,15 @@ Because nixsapOS separates the portable drive setup from the distribution itself
 another NixOS-based distribution—like [Kazeta](https://github.com/ShadowApex/kazeta-nix), a game console OS—and switch
 back whenever you want, keeping your user account and drive layout intact.
 
+**TABLE OF CONTENTS**
+
+* [Switching to Another NixOS Distribution](#switching-to-another-nixos-distribution)
+   * [How Switching Works](#how-switching-works)
+   * [Example: nixsapOS + Kazeta](#example-nixsapos--kazeta)
+      * [Notes About Kazeta](#notes-about-kazeta)
+   * [Switching Forward and Back](#switching-forward-and-back)
+   * [Other NixOS Distributions](#other-nixos-distributions)
+
 ## How Switching Works
 
 Every entry in `/etc/nixos/flake.nix` combines three pieces:
