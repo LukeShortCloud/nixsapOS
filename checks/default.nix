@@ -99,6 +99,10 @@ in
     self.nixosModules.productivity
     { nixsapos.productivity = { enable = true; selection = "unfree"; }; }
   ];
+  snap = checkModules "snap" [
+    self.nixosModules.snap
+    { nixsapos.snap.enable = true; }
+  ];
 
   # A configuration.nix without an administrator fails the build, for example one from before users moved into it.
   image-no-administrator =

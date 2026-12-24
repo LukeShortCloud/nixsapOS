@@ -53,7 +53,7 @@ The nixsapOS column describes the planned proof-of-concept. It is updated as fea
 | Power management | TLP | TLP |
 | System rollbacks | Btrfs snapshots (Snapper) | NixOS generations |
 | Backups of `/home/` | Btrfs snapshots (Snapper) | Btrfs snapshots (Snapper) |
-| Package managers (CLI) | flatpak, homebrew, nix, pacman, paru and yay (AUR), and snap | flatpak and nix |
+| Package managers (CLI) | flatpak, homebrew, nix, pacman, paru and yay (AUR), and snap | flatpak, homebrew, nix, and snap |
 | Preferred package manager (CLI) | flatpak | nix |
 | Package managers (GUI) | Discover (flatpak) and Shelly (AppImage, flatpak, pacman, and AUR) | Discover (flatpak) |
 | Update type | Package manager | Declarative (`nixos-rebuild`) |
@@ -92,8 +92,6 @@ These are the major winesapOS features that nixsapOS does not have yet.
     - The Nexus Mods app. It was discontinued upstream.
 - **Productivity**
     - balenaEtcher, Flatseal, and the ZeroTier GUI. They are not in nixpkgs.
-- **Package managers**
-    - Homebrew and Snap.
 - **Hardware**
     - Additional drivers for ASUS laptops, ASUS ROG Ally, AYANEO, Framework Computer, Lenovo Legion Go, Microsoft Surface, MSI Claw, OneXPlayer, and Valve Steam Deck.
     - Apple Intel Mac (including T2) support. It is not planned because the upstream Linux kernel supports most of these older computers.

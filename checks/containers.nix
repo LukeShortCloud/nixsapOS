@@ -241,4 +241,13 @@ in
           commands_exist(*${pythonList (productivityFree ++ productivityUnfree)})
     '';
   };
+
+  container-snap = containerTest "container-snap" {
+    modules = [ self.nixosModules.snap { nixsapos.snap.enable = true; } ];
+    testScript = ''
+      with subtest("the snap command and systemd units"):
+          commands_exist("snap")
+          machine.succeed("systemctl is-enabled snapd.socket snapd.service")
+    '';
+  };
 }

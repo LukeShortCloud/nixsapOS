@@ -10,15 +10,20 @@
       url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Snap package manager support (services.snap).
+    nix-snapd = {
+      url = "github:nix-community/nix-snapd";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nix-flatpak, jovian }: {
+  outputs = { self, nixpkgs, nix-flatpak, jovian, nix-snapd }: {
     # Reusable NixOS modules. Other flakes can import these.
     nixosModules = {
       # The gaming module installs Flatpaks declaratively and uses Jovian-NixOS packages, so both come with it.
       # NixOS loads the same module path only once, even when it is imported twice.
       default = {
-        imports = [ ./modules nix-flatpak.nixosModules.nix-flatpak jovian.nixosModules.default ];
+        imports = [ ./modules nix-flatpak.nixosModules.nix-flatpak jovian.nixosModules.default nix-snapd.nixosModules.default ];
       };
       gaming = {
         imports = [ ./modules/features/gaming.nix nix-flatpak.nixosModules.nix-flatpak jovian.nixosModules.default ];
@@ -33,6 +38,9 @@
       plasma = ./modules/features/plasma.nix;
       portable-hardware = ./modules/features/portable-hardware.nix;
       productivity = ./modules/features/productivity.nix;
+      snap = {
+        imports = [ ./modules/features/snap.nix nix-snapd.nixosModules.default ];
+      };
     };
 
     # A complete nixsapOS system built from the modules above.

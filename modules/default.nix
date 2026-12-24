@@ -9,6 +9,7 @@
     ./features/plasma.nix
     ./features/portable-hardware.nix
     ./features/productivity.nix
+    ./features/snap.nix
     ./system/base.nix
     ./system/desktop.nix
     ./system/linux.nix
@@ -34,6 +35,7 @@
     # "minimal" (default), "free" or "unfree".
     selection = lib.mkDefault "minimal";
   };
+  nixsapos.snap.enable = lib.mkDefault true;
 
   # git is required for some NixOS operations.
   programs.git.enable = true;
