@@ -73,9 +73,12 @@ in
           machine.succeed("test \"$(findmnt --noheadings --output FSTYPE /tmp)\" = tmpfs")
           machine.succeed("test \"$(sysctl --values vm.dirty_ratio)\" = 80")
 
-      with subtest("zram swap with lz4"):
+      with subtest("zram swap with lz4 and zstd recompression"):
           machine.succeed("swapon --show=NAME --noheadings | grep -q zram")
           machine.succeed("grep -q '\\[lz4\\]' /sys/block/zram0/comp_algorithm")
+          machine.succeed("grep -q 'zstd' /sys/block/zram0/recomp_algorithm")
+          machine.succeed("systemctl is-enabled --quiet zram-recompress.timer")
+          machine.succeed("systemctl start zram-recompress.service")
           machine.succeed("test \"$(sysctl --values vm.swappiness)\" = 180")
 
       with subtest("only the QEMU guest tools start"):

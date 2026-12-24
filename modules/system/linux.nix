@@ -24,8 +24,30 @@
   # Increase the open files limit for user processes.
   systemd.user.settings.Manager.DefaultLimitNOFILE = 524288;
   zramSwap = {
-    algorithm = "lz4";
+    # Fast lz4 primary compression with zstd registered for recompression (CONFIG_ZRAM_MULTI_COMP=y).
+    algorithm = "lz4 zstd";
     enable = true;
     memoryPercent = 200;
+  };
+  # Recompress pages lz4 could not shrink past 2:1. type=idle needs CONFIG_ZRAM_TRACK_ENTRY_ACTIME (off in stock NixOS).
+  systemd.services.zram-recompress = {
+    description = "Recompress poorly compressed zram pages";
+    unitConfig.ConditionPathExists = "/sys/block/zram0/recompress";
+    serviceConfig = {
+      Type = "oneshot";
+      Nice = 19;
+      CPUSchedulingPolicy = "idle";
+    };
+    script = ''
+      echo "threshold=2048" > /sys/block/zram0/recompress
+    '';
+  };
+  systemd.timers.zram-recompress = {
+    description = "Periodically recompress poorly compressed zram pages";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "10min";
+      OnUnitActiveSec = "10min";
+    };
   };
 }
