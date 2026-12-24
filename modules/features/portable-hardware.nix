@@ -13,7 +13,10 @@ in
     # iPhone and iPad support: files in Dolphin, USB tethering, and the "idevice*" command line tools.
     # usbmuxd talks to the device over USB. Plasma's kio-extras already uses it to show the device in Dolphin.
     services.usbmuxd.enable = true;
-    environment.systemPackages = [ pkgs.libimobiledevice ];
+    environment.systemPackages = [
+      (pkgs.callPackage ../../pkgs/fatx.nix { })
+      pkgs.libimobiledevice
+    ];
 
     # Fingerprint readers. Users add a fingerprint in System Settings > Users. It then unlocks the screen and works with "sudo".
     services.fprintd.enable = true;

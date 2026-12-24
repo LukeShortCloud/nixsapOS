@@ -194,6 +194,9 @@ in
           machine.succeed("grep -q pam_fprintd.so /etc/pam.d/sudo")
           machine.fail("grep -q pam_fprintd.so /etc/pam.d/login")
 
+      with subtest("FATX tools are installed"):
+          commands_exist("fatx", "fsck.fatx", "fusefatx", "label.fatx", "mkfs.fatx", "unrm.fatx")
+
       with subtest("rpcbind is off (only NFSv4)"):
           machine.fail("systemctl is-enabled rpcbind.service rpcbind.socket")
           machine.succeed("test -z \"$(ss --listening --tcp --udp --numeric --no-header 'sport = :111')\"")
