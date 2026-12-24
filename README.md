@@ -6,6 +6,7 @@ nixsapOS is a portable [NixOS](https://nixos.org/) distribution that runs direct
 
 * [nixsapOS](#nixsapos)
    * [Building](#building)
+   * [Switching Distributions](#switching-distributions)
    * [Comparison with winesapOS](#comparison-with-winesapos)
    * [Missing Features](#missing-features)
 
@@ -24,6 +25,12 @@ $ go-task build:secure
 The images are written to `~/.cache/nixsapos/nixsapos.img` and `~/.cache/nixsapos/nixsapos-secure.img`. Boot one in a virtual machine with `go-task vm:minimal` or `go-task vm:secure`. Run `go-task` to list every task.
 
 [CONTRIBUTING.md](CONTRIBUTING.md#building-the-image) has the manual Podman and Docker commands and explains the build.
+
+
+## Switching Distributions
+
+Because the drive setup lives in `nixsapos.nixosModules.image`, you can switch a nixsapOS drive to another NixOS-based
+distribution—such as [Kazeta](https://github.com/ShadowApex/kazeta-nix)—and switch back. See [SWITCH.md](SWITCH.md).
 
 
 ## Comparison with winesapOS

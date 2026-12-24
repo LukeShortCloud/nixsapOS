@@ -19,7 +19,8 @@
 ## Requirements
 
 - **Target NixOS version:** NixOS 26.11 or newer. The image module requires systemd in the initrd (mandatory in 26.11
-  after scripted initrd was removed).
+  after scripted initrd was removed). See [SWITCH.md](SWITCH.md) for using `nixsapos.nixosModules.image` with another
+  NixOS-based distribution.
 - **Build host:** Linux with Podman (recommended, rootful) or Docker. Install [Task](https://taskfile.dev/) (`go-task`)
   to use the shortcuts in `Taskfile.yml`.
 - **Secure image builds:** Load the `dm_crypt` kernel module on the host (`sudo modprobe dm_crypt`). The builder
