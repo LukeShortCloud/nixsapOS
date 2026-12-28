@@ -94,7 +94,12 @@
     # The secure image in $NIXSAPOS_OUTPUT_DIR/nixsapos-secure.img: `nix run .#nixsapos-build-secure`.
     packages.x86_64-linux.nixsapos-build-secure = self.nixosConfigurations.nixsapos-secure.config.system.build.nixsaposBuild;
     # The system container tarball for Docker and Podman: `nix build .#nixsapos-container`.
-    packages.x86_64-linux.nixsapos-container = self.nixosConfigurations.nixsapos-container.config.system.build.tarball;
+    packages.x86_64-linux.nixsapos-container =
+      self.nixosConfigurations.nixsapos-container.config.system.build.tarball.override {
+        compressCommand = "zstd -T0 -3";
+        compressionExtension = ".zst";
+        extraInputs = [ nixpkgs.legacyPackages.x86_64-linux.zstd ];
+      };
     # Builds the WSL2 tarball (nixos.wsl) when run as root: `nix run .#nixsapos-wsl`.
     packages.x86_64-linux.nixsapos-wsl = self.nixosConfigurations.nixsapos-wsl.config.system.build.tarballBuilder;
 
