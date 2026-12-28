@@ -103,5 +103,5 @@ These are the major winesapOS features that nixsapOS does not have yet.
 - **Security (secure image)**
     - Forced password resets.
 - **Distribution formats**
-    - Published images. The minimal and secure images can be built, but neither is released yet.
-    - Root file system tarball, container image, and Windows Subsystem for Linux (WSL).
+    - Published images. The minimal and secure images, container tarball (`nixsapos-container`), and WSL2 tarball builder (`nixsapos-wsl`) can be built, but none are released yet.
+    - Root file system tarball for chroot (not planned; use `nixos-enter` from a booted drive instead).
