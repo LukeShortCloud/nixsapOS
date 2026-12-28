@@ -62,7 +62,7 @@ The nixsapOS column describes the planned proof-of-concept. It is updated as fea
 | Gaming applications | Small (minimal image) or Large (performance and secure images) | Small (`minimal`) or Large (`free` or `unfree`) |
 | Image types | Minimal, performance, and secure | Minimal and secure |
 | Linux kernels | Linux LTS and Linux Nobara | Latest stable Linux |
-| Additional hardware drivers (Apple Intel Mac, ASUS, AYANEO, Framework Computer, Microsoft Surface, and more) | Yes | No |
+| Additional hardware drivers (Apple Intel Mac, ASUS, AYANEO, Framework Computer, Microsoft Surface, and more) | Yes | Partial |
 | Desktop environment | KDE Plasma 6 | KDE Plasma 6 |
 | Desktop theme | Breeze | Breeze |
 | Display manager | Plasma Login Manager | Plasma Login Manager |
@@ -93,7 +93,11 @@ These are the major winesapOS features that nixsapOS does not have yet.
 - **Productivity**
     - balenaEtcher, Flatseal, and the ZeroTier GUI. They are not in nixpkgs.
 - **Hardware**
-    - Additional drivers for ASUS laptops, ASUS ROG Ally, AYANEO, Framework Computer, Lenovo Legion Go, Microsoft Surface, MSI Claw, OneXPlayer, and Valve Steam Deck.
+    - Default tools (`asusctl`, `framework_tool`, `inputmodule-control`), IIO sensors, and DMI-matched quirks are
+      included for Framework Laptop 16 and MSI Claw, with opt-in `nixsapos.portableHardware` options for ASUS/ROG Ally
+      (`asusd`), Framework, Microsoft Surface (`iptsd` and `libwacom-surface`), Valve Steam Deck
+      (`mem_sleep_default=deep` and Jovian-NixOS firmware), and proprietary Broadcom Wi-Fi (unfree, marked insecure).
+      Still missing: `aw87559-firmware` (AYANEO), `framework-dsp`, and the patched `linux-surface` kernel.
     - Apple Intel Mac (including T2) support. It is not planned because the upstream Linux kernel supports most of these older computers.
 - **Desktop**
     - Additional desktop environments (Cinnamon, COSMIC, GNOME, i3, Plasma Mobile, and Sway) and Xorg. They are not planned because each one is a single NixOS option that users can enable in `/etc/nixos/configuration.nix`.
