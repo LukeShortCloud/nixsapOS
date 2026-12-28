@@ -20,15 +20,23 @@
       url = "github:nix-community/NixOS-WSL/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Prebuilt Microsoft Surface kernel binary cache (opt-in via nixsapos.portableHardware.surface.enable).
+    surface-kernel-cache.url = "github:Fourthstruck/nixos-surface-kernel-cache";
   };
 
-  outputs = { self, nixpkgs, nix-flatpak, jovian, nix-snapd, nixos-wsl }: {
+  outputs = { self, nixpkgs, nix-flatpak, jovian, nix-snapd, nixos-wsl, surface-kernel-cache }: {
     # Reusable NixOS modules. Other flakes can import these.
     nixosModules = {
       # The gaming module installs Flatpaks declaratively and uses Jovian-NixOS packages, so both come with it.
       # NixOS loads the same module path only once, even when it is imported twice.
       default = {
-        imports = [ ./modules nix-flatpak.nixosModules.nix-flatpak jovian.nixosModules.default nix-snapd.nixosModules.default ];
+        imports = [
+          ./modules
+          nix-flatpak.nixosModules.nix-flatpak
+          jovian.nixosModules.default
+          nix-snapd.nixosModules.default
+          surface-kernel-cache.nixosModules.surface-kernel-cache
+        ];
       };
       gaming = {
         imports = [ ./modules/features/gaming.nix nix-flatpak.nixosModules.nix-flatpak jovian.nixosModules.default ];
@@ -41,7 +49,12 @@
         nixsapos.image.flake = self;
       };
       plasma = ./modules/features/plasma.nix;
-      portable-hardware = ./modules/features/portable-hardware.nix;
+      portable-hardware = {
+        imports = [
+          ./modules/features/portable-hardware.nix
+          surface-kernel-cache.nixosModules.surface-kernel-cache
+        ];
+      };
       productivity = ./modules/features/productivity.nix;
       snap = {
         imports = [ ./modules/features/snap.nix nix-snapd.nixosModules.default ];

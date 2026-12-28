@@ -34,7 +34,8 @@ in
     steamDeck.enable =
       lib.mkEnableOption "Valve Steam Deck S3 deep sleep and Jovian-NixOS firmware overrides";
     asus.enable = lib.mkEnableOption "ASUS laptop and ROG Ally daemon (asusd)";
-    surface.enable = lib.mkEnableOption "Microsoft Surface touch daemon (iptsd) and libwacom-surface";
+    surface.enable =
+      lib.mkEnableOption "Microsoft Surface kernel cache, iptsd touch daemon, and libwacom-surface";
     broadcomWifi.enable = lib.mkEnableOption ''
       proprietary Broadcom Wi-Fi driver (broadcom_sta). Unfree, marked insecure in nixpkgs
       (requires nixpkgs.config.permittedInsecurePackages), and blacklists open-source drivers
@@ -73,6 +74,10 @@ in
       services.asusd.enable = true;
     })
     (lib.mkIf cfg.surface.enable {
+      hardware.surface-kernel-cache.enable = true;
+      # nixos-surface-kernel-cache pins nixpkgs 26.05, lacking kernel.buildDTBs and kernel.target used in 26.11.
+      hardware.deviceTree.enable = lib.mkDefault false;
+      system.boot.loader.kernelFile = lib.mkDefault "bzImage";
       services.iptsd.enable = true;
       services.udev.packages = [ pkgs.libwacom-surface ];
     })

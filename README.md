@@ -95,9 +95,10 @@ These are the major winesapOS features that nixsapOS does not have yet.
 - **Hardware**
     - Default tools (`asusctl`, `framework_tool`, `inputmodule-control`), IIO sensors, and DMI-matched quirks are
       included for Framework Laptop 16 and MSI Claw, with opt-in `nixsapos.portableHardware` options for ASUS/ROG Ally
-      (`asusd`), Framework, Microsoft Surface (`iptsd` and `libwacom-surface`), Valve Steam Deck
-      (`mem_sleep_default=deep` and Jovian-NixOS firmware), and proprietary Broadcom Wi-Fi (unfree, marked insecure).
-      Still missing: `aw87559-firmware` (AYANEO) and the patched `linux-surface` kernel.
+      (`asusd`), Framework (`framework-dsp`), Microsoft Surface (prebuilt `linux-surface` kernel via
+      `nixos-surface-kernel-cache`, `iptsd`, and `libwacom-surface`), Valve Steam Deck (`mem_sleep_default=deep` and
+      Jovian-NixOS firmware), and proprietary Broadcom Wi-Fi (unfree, marked insecure). Still missing:
+      `aw87559-firmware` (AYANEO).
     - Apple Intel Mac (including T2) support. It is not planned because the upstream Linux kernel supports most of these older computers.
 - **Desktop**
     - Additional desktop environments (Cinnamon, COSMIC, GNOME, i3, Plasma Mobile, and Sway) and Xorg. They are not planned because each one is a single NixOS option that users can enable in `/etc/nixos/configuration.nix`.
