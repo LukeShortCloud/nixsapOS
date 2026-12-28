@@ -4,6 +4,8 @@ let
   cfg = config.nixsapos.portableHardware;
 in
 {
+  imports = [ ./hardware-devices.nix ];
+
   options.nixsapos.portableHardware.enable = lib.mkEnableOption "drivers and firmware for booting on any PC";
 
   config = lib.mkIf cfg.enable {

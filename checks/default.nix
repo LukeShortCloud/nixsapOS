@@ -86,6 +86,18 @@ in
     self.nixosModules.portable-hardware
     { nixsapos.portableHardware.enable = true; }
   ];
+  portable-hardware-devices = checkModules "portable-hardware-devices" [
+    self.nixosModules.portable-hardware
+    {
+      nixsapos.portableHardware = {
+        enable = true;
+        asus.enable = true;
+        framework.enable = true;
+        steamDeck.enable = true;
+        surface.enable = true;
+      };
+    }
+  ];
   # Each level of applications.
   productivity-minimal = checkModules "productivity-minimal" [
     self.nixosModules.productivity

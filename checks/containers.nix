@@ -206,6 +206,11 @@ in
       with subtest("FATX tools are installed"):
           commands_exist("fatx", "fsck.fatx", "fusefatx", "label.fatx", "mkfs.fatx", "unrm.fatx")
 
+      with subtest("device hardware tools and DMI quirks are installed"):
+          commands_exist("asusctl", "framework_tool", "inputmodule-control")
+          machine.succeed("test -f /etc/libinput/local-overrides.quirks")
+          machine.succeed("test -x /etc/systemd/system-sleep/msi-claw-wifi-sleep")
+
       with subtest("rpcbind is off (only NFSv4)"):
           machine.fail("systemctl is-enabled rpcbind.service rpcbind.socket")
           machine.succeed("test -z \"$(ss --listening --tcp --udp --numeric --no-header 'sport = :111')\"")
