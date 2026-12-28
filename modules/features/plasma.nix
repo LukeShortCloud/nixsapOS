@@ -41,12 +41,6 @@ in
       # Add the Flathub remote without a network connection or first-boot service.
       # Flatpak adds every remote in this directory when it creates the system installation.
       environment.etc."flatpak/remotes.d/flathub.flatpakrepo".source = ../../rootfs/etc/flatpak/remotes.d/flathub.flatpakrepo;
-      # The document portal can hang while unmounting /run/user/<UID>/doc when logging out.
-      # It has a 90 seconds timeout by default.
-      systemd.user.services.xdg-document-portal = {
-        overrideStrategy = "asDropin";
-        serviceConfig.TimeoutStopSec = "5s";
-      };
       # DrKonqi's check for crashes from before the login only exits after it finds one.
       # Otherwise, it gets stopped after 30 minutes and shows as a false-positive failed service.
       # This is only an issue on the minimal (not secure) image where logs are volatile.

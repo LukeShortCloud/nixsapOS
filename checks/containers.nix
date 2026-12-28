@@ -188,7 +188,6 @@ in
 
       with subtest("the user service workarounds"):
           machine.succeed("systemctl --global cat drkonqi-coredump-pickup.service | grep -qx RuntimeMaxSec=infinity")
-          machine.succeed("systemctl --global cat xdg-document-portal.service | grep -qx TimeoutStopSec=5s")
     '';
   };
 
