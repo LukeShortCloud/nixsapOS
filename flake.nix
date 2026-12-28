@@ -15,9 +15,14 @@
       url = "github:nix-community/nix-snapd";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # WSL2 support (wsl.enable and tarballBuilder).
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nix-flatpak, jovian, nix-snapd }: {
+  outputs = { self, nixpkgs, nix-flatpak, jovian, nix-snapd, nixos-wsl }: {
     # Reusable NixOS modules. Other flakes can import these.
     nixosModules = {
       # The gaming module installs Flatpaks declaratively and uses Jovian-NixOS packages, so both come with it.
@@ -58,6 +63,23 @@
     nixosConfigurations.nixsapos-secure = self.nixosConfigurations.nixsapos.extendModules {
       modules = [ { nixsapos.image.encryption.enable = nixpkgs.lib.mkForce true; } ];
     };
+    # A headless systemd system container tarball for Docker and Podman.
+    nixosConfigurations.nixsapos-container = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        self.nixosModules.default
+        ./modules/container.nix
+      ];
+    };
+    # A WSL2 distribution built with NixOS-WSL.
+    nixosConfigurations.nixsapos-wsl = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        nixos-wsl.nixosModules.default
+        self.nixosModules.default
+        ./modules/wsl.nix
+      ];
+    };
 
     # The flake installed to /etc/nixos. Start a new one with `nix flake init -t github:LukeShortCloud/nixsapOS`.
     templates.default = {
@@ -71,6 +93,10 @@
     packages.x86_64-linux.nixsapos-build = self.nixosConfigurations.nixsapos.config.system.build.nixsaposBuild;
     # The secure image in $NIXSAPOS_OUTPUT_DIR/nixsapos-secure.img: `nix run .#nixsapos-build-secure`.
     packages.x86_64-linux.nixsapos-build-secure = self.nixosConfigurations.nixsapos-secure.config.system.build.nixsaposBuild;
+    # The system container tarball for Docker and Podman: `nix build .#nixsapos-container`.
+    packages.x86_64-linux.nixsapos-container = self.nixosConfigurations.nixsapos-container.config.system.build.tarball;
+    # Builds the WSL2 tarball (nixos.wsl) when run as root: `nix run .#nixsapos-wsl`.
+    packages.x86_64-linux.nixsapos-wsl = self.nixosConfigurations.nixsapos-wsl.config.system.build.tarballBuilder;
 
     # Each reusable module must work on any NixOS system.
     checks.x86_64-linux = import ./checks { inherit self nixpkgs; };
