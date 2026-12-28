@@ -30,7 +30,7 @@ in
 {
   options.nixsapos.portableHardware = {
     framework.enable =
-      lib.mkEnableOption "Framework quirks (hid_sensor_hub blacklist, capsule & NVMe options)";
+      lib.mkEnableOption "Framework quirks (hid_sensor_hub, capsule, NVMe) and framework-dsp";
     steamDeck.enable =
       lib.mkEnableOption "Valve Steam Deck S3 deep sleep and Jovian-NixOS firmware overrides";
     asus.enable = lib.mkEnableOption "ASUS laptop and ROG Ally daemon (asusd)";
@@ -57,6 +57,11 @@ in
       boot.blacklistedKernelModules = [ "hid_sensor_hub" ];
       boot.kernelParams = [ "nvme.noacpi=1" ];
       services.fwupd.uefiCapsuleSettings.DisableCapsuleUpdateOnDisk = true;
+      environment.systemPackages = [
+        pkgs.easyeffects
+        (pkgs.callPackage ../../pkgs/framework-dsp.nix { })
+      ];
+      environment.pathsToLink = [ "/share/easyeffects" ];
     })
     (lib.mkIf cfg.steamDeck.enable {
       boot.kernelParams = [ "mem_sleep_default=deep" ];
