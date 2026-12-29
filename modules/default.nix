@@ -18,6 +18,14 @@
   ];
 
   # Defaults are set so that /etc/nixos/configuration.nix can change them.
+  system.nixos =
+    let
+      secure = config.nixsapos.image.encryption.enable or false;
+    in
+    {
+      variantName = lib.mkDefault (if secure then "Secure" else "Minimal");
+      variant_id = lib.mkDefault (if secure then "secure" else "minimal");
+    };
   nixsapos.gaming = {
     enable = lib.mkDefault true;
     # "minimal" (default), "free" or "unfree".

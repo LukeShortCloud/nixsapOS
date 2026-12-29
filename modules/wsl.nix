@@ -5,6 +5,11 @@
     ./headless.nix
   ];
 
+  system.nixos = {
+    variantName = "WSL";
+    variant_id = "wsl";
+  };
+
   wsl = {
     enable = true;
     defaultUser = "nixsap";

@@ -133,6 +133,15 @@ in
     assert passwordless false;
     assert !(passwordless true);
     pkgs.writeText "check-image-passwordless-login" "";
+
+  # Minimal and secure images expose matching os-release variant metadata.
+  image-os-release-variant =
+    let
+      variant = secure: (imageSystem secure).config.system.nixos.variant_id;
+    in
+    assert variant false == "minimal";
+    assert variant true == "secure";
+    pkgs.writeText "check-image-os-release-variant" "";
 }
 # NixOS tests that start the system in a container and check it.
 // (
