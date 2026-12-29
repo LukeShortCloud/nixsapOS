@@ -61,6 +61,13 @@ tasks:
         vars:
           PACKAGE: nixsapos-build-secure
 
+  build:performance:
+    desc: Build the performance image (~/.cache/nixsapos/nixsapos-performance.img).
+    cmds:
+      - task: image:build
+        vars:
+          PACKAGE: nixsapos-build-performance
+
   build:all:
     desc: Build the minimal and secure images, one after the other.
     cmds:
@@ -108,6 +115,11 @@ tasks:
     desc: Boot a copy of the secure image in a QEMU virtual machine.
     cmds:
       - '"{{.ROOT_DIR}}/scripts/nixsapos-test-vm.sh" "{{.OUTPUT_DIR}}/nixsapos-secure.img"'
+
+  vm:performance:
+    desc: Boot a copy of the performance image in a QEMU virtual machine.
+    cmds:
+      - '"{{.ROOT_DIR}}/scripts/nixsapos-test-vm.sh" "{{.OUTPUT_DIR}}/nixsapos-performance.img"'
 
   test:
     desc: Run scripts/nixsapos-tests.sh on a booted nixsapOS drive over SSH. For example HOST=nixsap@<IP_ADDRESS>, or HOST=nixsap@localhost SSH_PORT=2222 for the virtual machine.

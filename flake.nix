@@ -76,6 +76,20 @@
     nixosConfigurations.nixsapos-secure = self.nixosConfigurations.nixsapos.extendModules {
       modules = [ { nixsapos.image.encryption.enable = nixpkgs.lib.mkForce true; } ];
     };
+    # The performance image: full free and unfree gaming and productivity applications.
+    nixosConfigurations.nixsapos-performance = self.nixosConfigurations.nixsapos.extendModules {
+      modules = [
+        {
+          nixsapos.image.name = "nixsapos-performance";
+          nixsapos.gaming.selection = "unfree";
+          nixsapos.productivity.selection = "unfree";
+          system.nixos = {
+            variantName = "Performance";
+            variant_id = "performance";
+          };
+        }
+      ];
+    };
     # A headless systemd system container tarball for Docker and Podman.
     nixosConfigurations.nixsapos-container = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -108,6 +122,9 @@
     packages.x86_64-linux.nixsapos-build = self.nixosConfigurations.nixsapos.config.system.build.nixsaposBuild;
     # The secure image in $NIXSAPOS_OUTPUT_DIR/nixsapos-secure.img: `nix run .#nixsapos-build-secure`.
     packages.x86_64-linux.nixsapos-build-secure = self.nixosConfigurations.nixsapos-secure.config.system.build.nixsaposBuild;
+    # The performance image in $NIXSAPOS_OUTPUT_DIR/nixsapos-performance.img.
+    packages.x86_64-linux.nixsapos-build-performance =
+      self.nixosConfigurations.nixsapos-performance.config.system.build.nixsaposBuild;
     # The system container tarball for Docker and Podman: `nix build .#nixsapos-container`.
     packages.x86_64-linux.nixsapos-container =
       self.nixosConfigurations.nixsapos-container.config.system.build.tarball.override {

@@ -60,7 +60,7 @@ The nixsapOS column describes the planned proof-of-concept. It is updated as fea
 | Number of installed packages | Small (minimal image) or Large (performance and secure images) | Small |
 | Productivity applications | Small (minimal image) or Large (performance and secure images) | Small (`minimal`) or Large (`free` or `unfree`) |
 | Gaming applications | Small (minimal image) or Large (performance and secure images) | Small (`minimal`) or Large (`free` or `unfree`) |
-| Image types | Minimal, performance, and secure | Minimal and secure |
+| Image types | Minimal, performance, and secure | Minimal, performance, and secure |
 | Linux kernels | Linux LTS and Linux Nobara | Latest stable Linux |
 | Additional hardware drivers (Apple Intel Mac, ASUS, AYANEO, Framework Computer, Microsoft Surface, and more) | Yes | Partial |
 | Desktop environment | KDE Plasma 6 | KDE Plasma 6 |

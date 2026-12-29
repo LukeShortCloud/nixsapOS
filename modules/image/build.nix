@@ -7,13 +7,31 @@ let
   flakeSources = f: [ f.outPath ] ++ lib.concatMap flakeSources (lib.attrValues (f.inputs or { }));
   # The template's configuration.nix, with the encryption setting of this image.
   encryptionSetting = enable: "nixsapos.image.encryption.enable = ${lib.boolToString enable};";
+  productivityComment = "# nixsapos.productivity.selection = \"free\";";
+  gamingComment = "# nixsapos.gaming.selection = \"unfree\";";
+  productivitySelection = config.nixsapos.productivity.selection or "minimal";
+  gamingSelection = config.nixsapos.gaming.selection or "minimal";
   templateConfiguration = builtins.readFile "${template}/configuration.nix";
   hostConfiguration =
     assert lib.assertMsg (lib.hasInfix (encryptionSetting false) templateConfiguration)
       "templates/host/configuration.nix must contain `${encryptionSetting false}`.";
+    assert lib.assertMsg (productivitySelection == "minimal" || lib.hasInfix productivityComment templateConfiguration)
+      "templates/host/configuration.nix must contain `${productivityComment}`.";
+    assert lib.assertMsg (gamingSelection == "minimal" || lib.hasInfix gamingComment templateConfiguration)
+      "templates/host/configuration.nix must contain `${gamingComment}`.";
     pkgs.writeText "configuration.nix" (builtins.replaceStrings
-      [ (encryptionSetting false) ]
-      [ (encryptionSetting config.nixsapos.image.encryption.enable) ]
+      [
+        (encryptionSetting false)
+        productivityComment
+        gamingComment
+      ]
+      [
+        (encryptionSetting config.nixsapos.image.encryption.enable)
+        (if productivitySelection == "minimal" then productivityComment
+         else "nixsapos.productivity.selection = \"${productivitySelection}\";")
+        (if gamingSelection == "minimal" then gamingComment
+         else "nixsapos.gaming.selection = \"${gamingSelection}\";")
+      ]
       templateConfiguration);
 in
 {
@@ -21,6 +39,12 @@ in
     type = lib.types.nullOr lib.types.raw;
     default = null;
     description = "The nixsapOS flake that /etc/nixos uses. The `nixosModules.image` export sets it to nixsapOS itself.";
+  };
+
+  options.nixsapos.image.name = lib.mkOption {
+    type = lib.types.str;
+    default = "nixsapos" + lib.optionalString config.nixsapos.image.encryption.enable "-secure";
+    description = "Base filename (without .img) of the generated disk image.";
   };
 
   config = lib.mkMerge [
@@ -62,7 +86,7 @@ in
           NIXSAPOS_ESP_SIZE = config.nixsapos.image.partitions."10-esp".SizeMaxBytes;
           NIXSAPOS_FLAKE_SOURCE = flake.outPath;
           NIXSAPOS_HOST_FLAKE = config.system.build.nixsaposHostFlake;
-          NIXSAPOS_IMAGE_NAME = "nixsapos" + lib.optionalString config.nixsapos.image.encryption.enable "-secure";
+          NIXSAPOS_IMAGE_NAME = config.nixsapos.image.name;
           NIXSAPOS_PARTITIONS = config.system.build.nixsaposPartitions;
           # The same compression as the root mount options, for example "zstd:2".
           NIXSAPOS_ROOT_COMPRESSION = lib.removePrefix "compress-force="
