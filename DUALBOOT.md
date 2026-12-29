@@ -1,7 +1,8 @@
 # Dual-Booting and Internal Drive Installation
 
-nixsapOS includes a graphical **Calamares** installer (**Install nixsapOS** in the application menu) for installing to
-an internal drive alongside another operating system or erasing a disk.
+nixsapOS is designed to run directly from a USB drive or SD card. It also includes an **optional** graphical
+**Calamares** installer (**Install nixsapOS (Optional)** desktop shortcut and application menu entry) if you want
+to install to an internal drive or dual-boot alongside another OS. The installer **never launches automatically**.
 
 **TABLE OF CONTENTS**
 

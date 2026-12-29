@@ -190,6 +190,8 @@ def run():
         "  boot.tmp.useTmpfs = true;\n"
         f"{format_extra_entries(extra_entries)}\n"
         '  system.stateVersion = "26.05";\n'
+        "  # Already installed; re-enable if you want the optional installer shortcut again.\n"
+        "  nixsapos.installer.enable = false;\n"
         f"{security_lines}{mac_line}{broadcom_note}\n"
         "  services.openssh.enable = true;\n"
         "  systemd.services.sshd.wantedBy = lib.mkForce [ ];\n"

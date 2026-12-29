@@ -30,7 +30,8 @@ The images are written to `~/.cache/nixsapos/nixsapos.img` and `~/.cache/nixsapo
 
 ## Installing and Dual-Booting
 
-nixsapOS includes a **Calamares** graphical installer (**Install nixsapOS**) for installing to an internal drive or
+nixsapOS runs directly from USB/SD by default. It also includes an **optional** **Calamares** installer
+(**Install nixsapOS (Optional)** desktop shortcut — never auto-launched) for installing to an internal drive or
 dual-booting alongside Windows, SteamOS, Linux, or macOS (Intel Mac). See [DUALBOOT.md](DUALBOOT.md).
 
 

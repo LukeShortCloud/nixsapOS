@@ -194,6 +194,11 @@ in
               "/etc/calamares/modules/nixsapos-install/main.py",
           ]:
               machine.succeed(f"test -f {path}")
+
+      with subtest("optional desktop shortcut exists and is never autostarted"):
+          machine.succeed("test -f /home/nixsap/Desktop/nixsapos-installer.desktop")
+          machine.succeed("grep -q 'Optional' /home/nixsap/Desktop/nixsapos-installer.desktop")
+          machine.fail("ls /etc/xdg/autostart/*calamares* /etc/xdg/autostart/*installer* 2>/dev/null")
     '';
   };
 

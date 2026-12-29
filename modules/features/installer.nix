@@ -2,6 +2,9 @@
 
 let
   cfg = config.nixsapos.installer;
+  normalUsers = lib.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
+  desktopUser = lib.findFirst (_: true) null normalUsers;
+  desktopDir = lib.optionalString (desktopUser != null) "${config.users.users.${desktopUser}.home}/Desktop";
   prepareScript = pkgs.writeShellApplication {
     name = "nixsapos-install-prepare";
     runtimeInputs = [ pkgs.btrfs-progs pkgs.gawk pkgs.gnugrep pkgs.util-linux ];
@@ -142,8 +145,8 @@ let
   '';
   desktopItem = pkgs.makeDesktopItem {
     name = "nixsapos-installer";
-    desktopName = "Install nixsapOS";
-    comment = "Install nixsapOS to an internal drive (supports dual-boot)";
+    desktopName = "Install nixsapOS (Optional)";
+    comment = "Optionally install nixsapOS to an internal drive (supports dual-boot)";
     exec = "pkexec calamares -c /etc/calamares";
     icon = "system-software-install";
     categories = [ "System" ];
@@ -151,7 +154,7 @@ let
 in
 {
   options.nixsapos.installer.enable =
-    lib.mkEnableOption "Calamares graphical installer with dual-boot support";
+    lib.mkEnableOption "optional Calamares installer (desktop shortcut only, never auto-launched)";
 
   config = lib.mkIf cfg.enable {
     security.polkit.enablePkexecWrapper = true;
@@ -178,5 +181,12 @@ in
       "calamares/modules/nixsapos-install/module.desc".text = moduleDesc;
       "calamares/modules/nixsapos-install/main.py".source = ./installer/nixsapos-install-main.py;
     };
+
+    # Place an optional desktop shortcut (copy once so the user can delete it); never autostart.
+    systemd.tmpfiles.rules = lib.optionals (desktopUser != null) [
+      "d ${desktopDir} 0755 ${desktopUser} - -"
+      ("C ${desktopDir}/nixsapos-installer.desktop 0755 ${desktopUser} - - "
+        + "${desktopItem}/share/applications/nixsapos-installer.desktop")
+    ];
   };
 }
