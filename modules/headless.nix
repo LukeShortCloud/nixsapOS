@@ -4,6 +4,7 @@
   # Shared headless settings for targets that share the host kernel (containers, WSL2).
   nixsapos.gaming.enable = false;
   nixsapos.graphicsFoss.enable = false;
+  nixsapos.installer.enable = false;
   nixsapos.plasma.enable = false;
   nixsapos.portableHardware.enable = false;
   nixsapos.snap.enable = false;

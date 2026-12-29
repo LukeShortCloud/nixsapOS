@@ -6,6 +6,7 @@ nixsapOS is a portable [NixOS](https://nixos.org/) distribution that runs direct
 
 * [nixsapOS](#nixsapos)
    * [Building](#building)
+   * [Installing and Dual-Booting](#installing-and-dual-booting)
    * [Switching Distributions](#switching-distributions)
    * [Comparison with winesapOS](#comparison-with-winesapos)
    * [Missing Features](#missing-features)
@@ -25,6 +26,12 @@ $ go-task build:secure
 The images are written to `~/.cache/nixsapos/nixsapos.img` and `~/.cache/nixsapos/nixsapos-secure.img`. Boot one in a virtual machine with `go-task vm:minimal` or `go-task vm:secure`. Run `go-task` to list every task.
 
 [CONTRIBUTING.md](CONTRIBUTING.md#building-the-image) has the manual Podman and Docker commands and explains the build.
+
+
+## Installing and Dual-Booting
+
+nixsapOS includes a **Calamares** graphical installer (**Install nixsapOS**) for installing to an internal drive or
+dual-booting alongside Windows, SteamOS, Linux, or macOS (Intel Mac). See [DUALBOOT.md](DUALBOOT.md).
 
 
 ## Switching Distributions
@@ -82,7 +89,6 @@ These are the major winesapOS features that nixsapOS does not have yet.
 
 - **Boot**
     - Legacy BIOS support.
-    - Dual-boot support (os-prober) and the Calamares installer.
     - Ventoy support. Not planned because `vtoyboot` does not support NixOS (upstream issue
       [`ventoy/vtoyboot#88`](https://github.com/ventoy/vtoyboot/issues/88)) or merged `systemd`-initrd hooks
       ([PR `#125`](https://github.com/ventoy/vtoyboot/pull/125),

@@ -78,6 +78,10 @@ in
     self.nixosModules.homebrew
     { nixsapos.homebrew.enable = true; }
   ];
+  installer = checkModules "installer" [
+    self.nixosModules.installer
+    { nixsapos.installer.enable = true; }
+  ];
   plasma = checkModules "plasma" [
     self.nixosModules.plasma
     { nixsapos.plasma.enable = true; }

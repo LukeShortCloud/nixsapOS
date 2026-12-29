@@ -6,6 +6,7 @@
     ./features/gaming.nix
     ./features/graphics-foss.nix
     ./features/homebrew.nix
+    ./features/installer.nix
     ./features/plasma.nix
     ./features/portable-hardware.nix
     ./features/productivity.nix
@@ -35,6 +36,7 @@
   };
   nixsapos.graphicsFoss.enable = lib.mkDefault true;
   nixsapos.homebrew.enable = lib.mkDefault true;
+  nixsapos.installer.enable = lib.mkDefault true;
   nixsapos.plasma = {
     enable = lib.mkDefault true;
     passwordlessLogin = lib.mkDefault (!(config.nixsapos.image.encryption.enable or false));

@@ -43,6 +43,7 @@
       };
       graphics-foss = ./modules/features/graphics-foss.nix;
       homebrew = ./modules/features/homebrew.nix;
+      installer = ./modules/features/installer.nix;
       # The drive. It also keeps this nixsapOS source in every generation, so /etc/nixos can rebuild offline.
       image = {
         imports = [ ./modules/image ];

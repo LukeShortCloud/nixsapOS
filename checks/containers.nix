@@ -176,6 +176,27 @@ in
     '';
   };
 
+  container-installer = containerTest "container-installer" {
+    modules = [ self.nixosModules.installer { nixsapos.installer.enable = true; } ];
+    testScript = ''
+      with subtest("Calamares and helper tools are installed"):
+          commands_exist("calamares", "efibootmgr", "nixsapos-install-prepare", "os-prober")
+
+      with subtest("Calamares config and nixsapos-install module exist"):
+          for path in [
+              "/etc/calamares/settings.conf",
+              "/etc/calamares/modules/partition.conf",
+              "/etc/calamares/modules/mount.conf",
+              "/etc/calamares/modules/shellprocess_prepare.conf",
+              "/etc/calamares/modules/finished.conf",
+              "/etc/calamares/modules/welcome.conf",
+              "/etc/calamares/modules/nixsapos-install/module.desc",
+              "/etc/calamares/modules/nixsapos-install/main.py",
+          ]:
+              machine.succeed(f"test -f {path}")
+    '';
+  };
+
   container-plasma = containerTest "container-plasma" {
     modules = [ self.nixosModules.plasma { nixsapos.plasma = { enable = true; passwordlessLogin = true; }; } ];
     testScript = ''
