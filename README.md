@@ -83,7 +83,11 @@ These are the major winesapOS features that nixsapOS does not have yet.
 - **Boot**
     - Legacy BIOS support.
     - Dual-boot support (os-prober) and the Calamares installer.
-    - Ventoy support.
+    - Ventoy support. Not planned because `vtoyboot` does not support NixOS (upstream issue
+      [`ventoy/vtoyboot#88`](https://github.com/ventoy/vtoyboot/issues/88)) or merged `systemd`-initrd hooks
+      ([PR `#125`](https://github.com/ventoy/vtoyboot/pull/125),
+      [issue `#129`](https://github.com/ventoy/vtoyboot/issues/129)). Booting a persistent raw image would require a
+      custom stage-1 `systemd` initrd `dmsetup` hook and changes to first-boot `systemd-repart` / `nos-drive`.
 - **Storage**
     - Some additional file systems: APFS, GlusterFS, HFS+, ZFS, s3fs, and more. nixsapOS supports Bcachefs, Btrfs, CIFS/SMB, EROFS, exFAT, F2FS, FAT, FATX, JFS, NFSv4, NTFS, SSHFS, and XFS.
 - **Gaming**
@@ -99,7 +103,10 @@ These are the major winesapOS features that nixsapOS does not have yet.
       `nixos-surface-kernel-cache`, `iptsd`, and `libwacom-surface`), Valve Steam Deck (`mem_sleep_default=deep` and
       Jovian-NixOS firmware), and proprietary Broadcom Wi-Fi (unfree, marked insecure). Still missing:
       `aw87559-firmware` (AYANEO).
-    - Apple Intel Mac (including T2) support. It is not planned because the upstream Linux kernel supports most of these older computers.
+    - Apple Intel Mac (including T2) support. Most older models work with the upstream kernel, and opt-in
+      `nixsapos.portableHardware.intelMac.enable` sets `snd_hda_intel model=intel-mac-auto`. The proprietary Broadcom
+      `wl` driver (`broadcom_sta`, marked insecure in nixpkgs) is pre-cached in the image store for offline opt-in via
+      `nixsapos.portableHardware.broadcomWifi.enable` and is not loaded by default.
 - **Desktop**
     - Additional desktop environments (Cinnamon, COSMIC, GNOME, i3, Plasma Mobile, and Sway) and Xorg. They are not planned because each one is a single NixOS option that users can enable in `/etc/nixos/configuration.nix`.
 - **Setup and upgrades**
