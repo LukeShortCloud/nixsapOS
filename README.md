@@ -10,6 +10,7 @@ nixsapOS is a portable [NixOS](https://nixos.org/) distribution that runs direct
    * [Switching Distributions](#switching-distributions)
    * [Comparison with winesapOS](#comparison-with-winesapos)
    * [Missing Features](#missing-features)
+   * [Not Planned by Design](#not-planned-by-design)
 
 
 ## Building
@@ -124,3 +125,20 @@ These are the major winesapOS features that nixsapOS does not have yet.
 - **Distribution formats**
     - Published images. The minimal and secure images, container tarball (`nixsapos-container`), and WSL2 tarball builder (`nixsapos-wsl`) can be built, but none are released yet.
     - Root file system tarball for chroot (not planned; use `nixos-enter` from a booted drive instead).
+
+
+## Not Planned by Design
+
+These winesapOS features are intentionally not ported because NixOS replaces them or they fall outside nixsapOS's
+scope:
+
+- **Arch tooling:** `pacman`, AUR helpers (`yay`/`paru`), `mkinitcpio`, DKMS, mirror scripts, and Arch upgrade/convert
+  scripts are replaced by Nix, declarative modules, and `nixos-rebuild`.
+- **Boot & rollbacks:** GRUB, `grub-btrfs`, Legacy BIOS, PXE network boot, and Ventoy (`vtoyboot` lacks NixOS and
+  merged `systemd`-initrd support). NixOS generations with `systemd-boot` replace system rollbacks; optional Snapper
+  snapshots remain for `/home` only.
+- **System features:** proprietary NVIDIA drivers (NVK/Nouveau only), swap file / hibernation (RAM-only `zram` is used
+  instead), Zsh / Oh My Zsh (Bash stays default), Shelly GUI, SteamOS/Manjaro branding, `sudo` timeout tweaks, and
+  `tmate` (removed in NixOS 26.11 due to `CVE-2018-19387`).
+- **Additional desktops & formats:** Xorg and extra desktop environments (enable directly in
+  `/etc/nixos/configuration.nix`), and rootfs chroot tarballs (use `nixos-enter` instead).
