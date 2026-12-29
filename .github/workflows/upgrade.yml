@@ -1,0 +1,32 @@
+name: Upgrade
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+    inputs:
+      from_tag:
+        description: Release tag to upgrade from (defaults to the latest tag)
+        required: false
+        type: string
+jobs:
+  upgrade-test:
+    name: Upgrade from previous release
+    runs-on: ubuntu-24.04
+    steps:
+      # Fetch tags so the test can lock a host flake to the previous release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Create the builder container image
+        run: docker build -t nixsapos-builder -f build/Containerfile build/
+      - name: Test host flake upgrades
+        env:
+          FROM_TAG: ${{ inputs.from_tag }}
+        run: |
+          docker run --rm -e FROM_TAG -v "${GITHUB_WORKSPACE}":/workdir -w /workdir nixsapos-builder \
+            bash -c 'git config --global --add safe.directory /workdir
+              bash scripts/nixsapos-test-upgrade.sh "${FROM_TAG:-}"'
