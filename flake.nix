@@ -83,10 +83,6 @@
           nixsapos.image.name = "nixsapos-performance";
           nixsapos.gaming.selection = "unfree";
           nixsapos.productivity.selection = "unfree";
-          system.nixos = {
-            variantName = "Performance";
-            variant_id = "performance";
-          };
         }
       ];
     };

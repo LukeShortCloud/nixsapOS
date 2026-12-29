@@ -21,10 +21,12 @@
   system.nixos =
     let
       secure = config.nixsapos.image.encryption.enable or false;
+      performance = (config.nixsapos.gaming.selection or "minimal") == "unfree"
+        && (config.nixsapos.productivity.selection or "minimal") == "unfree";
     in
     {
-      variantName = lib.mkDefault (if secure then "Secure" else "Minimal");
-      variant_id = lib.mkDefault (if secure then "secure" else "minimal");
+      variantName = lib.mkDefault (if secure then "Secure" else if performance then "Performance" else "Minimal");
+      variant_id = lib.mkDefault (if secure then "secure" else if performance then "performance" else "minimal");
     };
   nixsapos.gaming = {
     enable = lib.mkDefault true;
