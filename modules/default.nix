@@ -37,7 +37,11 @@
     enable = lib.mkDefault true;
     passwordlessLogin = lib.mkDefault (!(config.nixsapos.image.encryption.enable or false));
   };
-  nixsapos.portableHardware.enable = lib.mkDefault true;
+  nixsapos.portableHardware = {
+    enable = lib.mkDefault true;
+    # Keep broadcom_sta (wl) in the image store for offline first-time setup on Macs; not loaded by default.
+    broadcomWifi.precache = lib.mkDefault true;
+  };
   nixsapos.productivity = {
     enable = lib.mkDefault true;
     # "minimal" (default), "free" or "unfree".

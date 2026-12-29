@@ -26,20 +26,38 @@ let
         ;;
     esac
   '';
+  # Build broadcom_sta in an isolated nixpkgs evaluation so images can cache wl offline without loading it.
+  broadcomStaPrecache =
+    let
+      isolatedPkgs = import pkgs.path {
+        inherit (pkgs.stdenv.hostPlatform) system;
+        config = {
+          allowUnfreePredicate = pkg: (pkg.pname or "") == "broadcom-sta";
+          allowInsecurePredicate = pkg: (pkg.pname or "") == "broadcom-sta";
+        };
+      };
+    in
+    isolatedPkgs.linuxPackages_latest.broadcom_sta;
 in
 {
   options.nixsapos.portableHardware = {
     framework.enable =
       lib.mkEnableOption "Framework quirks (hid_sensor_hub, capsule, NVMe) and framework-dsp";
+    intelMac.enable =
+      lib.mkEnableOption "Apple Intel Mac audio quirk (snd_hda_intel model=intel-mac-auto)";
     steamDeck.enable =
       lib.mkEnableOption "Valve Steam Deck S3 deep sleep and Jovian-NixOS firmware overrides";
     asus.enable = lib.mkEnableOption "ASUS laptop and ROG Ally daemon (asusd)";
     surface.enable =
       lib.mkEnableOption "Microsoft Surface kernel cache, iptsd touch daemon, and libwacom-surface";
-    broadcomWifi.enable = lib.mkEnableOption ''
-      proprietary Broadcom Wi-Fi driver (broadcom_sta). Unfree, marked insecure in nixpkgs
-      (requires nixpkgs.config.permittedInsecurePackages), and blacklists open-source drivers
-    '';
+    broadcomWifi = {
+      enable = lib.mkEnableOption ''
+        proprietary Broadcom Wi-Fi driver (broadcom_sta). Unfree, marked insecure in nixpkgs
+        (requires nixpkgs.config.permittedInsecurePackages), and blacklists open-source drivers
+      '';
+      precache = lib.mkEnableOption
+        "pre-cache broadcom_sta (wl) in /nix/store for offline activation without loading it";
+    };
   };
 
   config = lib.mkIf cfg.enable (lib.mkMerge [
@@ -63,6 +81,14 @@ in
         (pkgs.callPackage ../../pkgs/framework-dsp.nix { })
       ];
       environment.pathsToLink = [ "/share/easyeffects" ];
+    })
+    (lib.mkIf cfg.intelMac.enable {
+      boot.extraModprobeConfig = ''
+        options snd_hda_intel model=intel-mac-auto
+      '';
+    })
+    (lib.mkIf (cfg.broadcomWifi.precache && !cfg.surface.enable) {
+      system.extraDependencies = [ broadcomStaPrecache ];
     })
     (lib.mkIf cfg.steamDeck.enable {
       boot.kernelParams = [ "mem_sleep_default=deep" ];

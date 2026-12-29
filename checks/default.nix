@@ -93,6 +93,7 @@ in
         enable = true;
         asus.enable = true;
         framework.enable = true;
+        intelMac.enable = true;
         steamDeck.enable = true;
         surface.enable = true;
       };
