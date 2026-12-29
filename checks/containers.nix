@@ -98,6 +98,9 @@ in
       with subtest("the applications are at the minimal level"):
           commands_exist("git", "kalk", "keepassxc", "mangohud", "vim")
           commands_missing(*${pythonList (gamingFree ++ productivityFree)})
+
+      with subtest("the /mnt directory exists"):
+          machine.succeed("test -d /mnt")
     '';
   };
 

@@ -21,4 +21,7 @@
   # Set the time zone from the location. GeoClue finds it from the nearby Wi-Fi networks.
   # It changes as soon as the location changes and is not affected by a VPN.
   services.automatic-timezoned.enable = lib.mkDefault true;
+
+  # Provide an empty /mnt directory for manual mounts.
+  systemd.tmpfiles.rules = [ "d /mnt 0755 root root -" ];
 }
